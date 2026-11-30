@@ -97,7 +97,7 @@ Each v2 row has `image`, `ID`, `legacy_ID`, `topic`, `sub_topic`, `prompt`, `gro
 |---|---|---|
 | [lmms-eval](https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/vlms_are_biased) | `vlms_are_biased` | The Hugging Face dataset, `main` split, default version (**v2**) |
 | [VLMEvalKit](https://github.com/open-compass/VLMEvalKit) | `vlms_are_biased_main` | VLMEvalKit's own copy of the v1 `main` split |
-| [EvalScope](https://evalscope.readthedocs.io/en/latest/benchmarks/vlms_are_biased.html) | `vlms_are_biased` | EvalScope's own copy on ModelScope (`evalscope/vlms-are-biased`), from v1 |
+| [EvalScope](https://evalscope.readthedocs.io/en/latest/benchmarks/vlms_are_biased.html) | `vlms_are_biased` | EvalScope's pinned ModelScope copy (`evalscope/vlms-are-biased`), default version (**v2**) since EvalScope v1.15.1 |
 | This repository | [`evaluation/run_api.py`](evaluation/run_api.py) | Any split of v2 or v1 (Section 2) |
 
 **lmms-eval**
@@ -129,7 +129,9 @@ evalscope eval --model YOUR_MODEL --api-url OPENAI_COMPATIBLE_URL --api-key EMPT
   --datasets vlms_are_biased
 ```
 
-EvalScope runs all 6 splits by default and loads its own copy on ModelScope, made from v1.
+Since EvalScope v1.15.1, EvalScope runs all 6 splits on v2 by default using its pinned ModelScope
+copy (`evalscope/vlms-are-biased`). To reproduce the paper's v1 data, set
+`default_subset='v1-legacy'` in `dataset_args`; use a new output directory when switching versions.
 
 ## 2. Evaluate an API model
 
